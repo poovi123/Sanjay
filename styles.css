@@ -1,0 +1,433 @@
+/* ============================================
+   CSS RESET - Removes default browser styles
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Includes padding and border in element's total width/height */
+}
+
+/* ============================================
+   BODY STYLING - Main page background and typography
+   ============================================ */
+body {
+    /* Modern system fonts for better performance and appearance */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6; /* Improves readability */
+    color: #2c3e50; /* Professional dark gray text color */
+    /* Background image covering entire portfolio */
+    background-image: url('backgroundimg.jpeg');
+    background-size: cover; /* Covers entire viewport */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents image repetition */
+    background-attachment: fixed; /* Keeps background fixed while scrolling */
+    min-height: 100vh; /* Ensures full viewport height */
+    -webkit-font-smoothing: antialiased; /* Smooth text rendering */
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   HEADER STYLING - Top section with name and role
+   ============================================ */
+header {
+    background: transparent; /* Transparent to show body gradient */
+    color: white; /* White text on colored background */
+    padding: 80px 20px; /* Generous space inside header */
+    text-align: center; /* Centers text horizontally */
+    box-shadow: none; /* No shadow needed with gradient background */
+}
+
+header h1 {
+    font-size: 2.8em; /* Large heading size */
+    margin-bottom: 12px; /* Space below name */
+    font-weight: 700; /* Bold weight */
+    letter-spacing: -0.5px; /* Tighter letter spacing for modern look */
+}
+
+header p {
+    font-size: 1.4em; /* Slightly larger text for role */
+    opacity: 0.95; /* Slightly transparent for subtle effect */
+    font-weight: 300; /* Light weight */
+}
+
+/* ============================================
+   MAIN CONTENT CONTAINER - Wraps all sections
+   ============================================ */
+.container {
+    max-width: 1000px; /* Professional max width for readability */
+    margin: 0 auto; /* Centers container horizontally */
+    padding: 50px 20px; /* Generous space around content */
+}
+
+/* ============================================
+   SECTION STYLING - Each section (About, Skills, etc.)
+   Card containers with interior background image, rounded corners, and shadows
+   ============================================ */
+section {
+    /* Interior background image for all sections */
+    background-image: url('int.jpeg');
+    background-size: cover; /* Covers entire section */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents image repetition */
+    position: relative;
+    margin-bottom: 30px; /* Proper spacing between sections */
+    padding: 40px; /* Generous padding inside each card */
+    border-radius: 12px; /* Modern rounded corners */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Subtle but visible shadow for depth */
+    transition: box-shadow 0.3s ease, transform 0.3s ease; /* Smooth hover effect */
+    overflow: hidden; /* Ensures border-radius clips the overlay */
+    /* Ensure high text contrast and readability */
+    color: #1e293b; /* Dark text for readability */
+}
+
+/* Add a subtle overlay to improve text readability on background image */
+section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85); /* Semi-transparent white overlay */
+    border-radius: 12px; /* Match section border radius */
+    z-index: 0;
+    pointer-events: none; /* Allow clicks to pass through */
+}
+
+/* Ensure all content appears above the overlay */
+section > * {
+    position: relative;
+    z-index: 1;
+}
+
+section:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+    transform: translateY(-3px); /* Slight lift on hover */
+}
+
+/* ============================================
+   HEADING STYLING - Section titles (h2)
+   ============================================ */
+h2 {
+    color: #2563eb; /* Professional blue color */
+    font-size: 2.2em; /* Large section heading */
+    margin-bottom: 25px; /* Space below heading */
+    padding-bottom: 15px; /* Space below heading text */
+    border-bottom: 3px solid #e5e7eb; /* Light gray underline */
+    font-weight: 600; /* Semi-bold */
+    letter-spacing: -0.3px;
+}
+
+/* ============================================
+   PARAGRAPH STYLING - Regular text content
+   ============================================ */
+p {
+    color: #1e293b; /* Dark text for high contrast and readability on gradient background */
+    margin-bottom: 18px; /* Space between paragraphs */
+    font-size: 1.1em; /* Readable text size */
+}
+
+/* ============================================
+   ABOUT ME SECTION - Profile picture and info
+   ============================================ */
+.profile-header {
+    display: flex; /* Flexbox for horizontal layout */
+    align-items: center; /* Vertically centers image and text */
+    gap: 35px; /* Space between image and text */
+    margin-bottom: 35px; /* Space below profile section */
+    padding-bottom: 35px; /* Space inside profile section */
+    border-bottom: 2px solid #e5e7eb; /* Light gray separator line */
+}
+
+.profile-image-container {
+    flex-shrink: 0; /* Prevents image from shrinking */
+}
+
+.profile-image {
+    width: 160px; /* Image width */
+    height: 160px; /* Image height */
+    border-radius: 50%; /* Makes image circular */
+    object-fit: cover; /* Ensures image fills circle without distortion */
+    border: 5px solid #2563eb; /* Professional blue border around image */
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); /* Subtle shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+}
+
+.profile-image:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3); /* Enhanced shadow on hover */
+}
+
+.profile-info {
+    flex: 1; /* Takes remaining space */
+}
+
+.profile-name {
+    color: #2563eb; /* Professional blue color */
+    font-size: 2.4em; /* Large name size */
+    font-weight: 700; /* Bold */
+    margin-bottom: 10px; /* Space below name */
+    letter-spacing: -0.5px;
+}
+
+.profile-role {
+    color: #475569; /* Darker gray for better contrast on gradient background */
+    font-size: 1.4em; /* Medium role text size */
+    font-weight: 400; /* Normal weight */
+    margin-bottom: 0; /* No margin at bottom */
+}
+
+.about-content {
+    margin-top: 25px; /* Space above content */
+}
+
+.about-content p {
+    text-align: left; /* Left aligned for better readability */
+    line-height: 1.8; /* Increased line height for readability */
+    font-size: 1.15em; /* Slightly larger for emphasis */
+}
+
+/* ============================================
+   SKILLS SECTION - Styling for skills list
+   ============================================ */
+.skills-container {
+    display: flex; /* Flexbox for layout */
+    flex-wrap: wrap; /* Allows items to wrap to next line */
+    gap: 12px; /* Space between skill items */
+    margin-top: 25px; /* Space above skills list */
+}
+
+.skill-item {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); /* Professional blue gradient */
+    color: white; /* White text */
+    padding: 12px 26px; /* Space inside skill badge */
+    border-radius: 25px; /* Rounded pill shape */
+    font-weight: 500; /* Medium bold text */
+    font-size: 0.95em; /* Slightly smaller text */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Smooth hover effect */
+    cursor: default; /* Default cursor */
+}
+
+.skill-item:hover {
+    transform: translateY(-3px); /* Lift on hover */
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4); /* Enhanced shadow on hover */
+}
+
+/* ============================================
+   EDUCATION SECTION - Styling for education entries
+   ============================================ */
+.education-item {
+    margin-bottom: 30px; /* Space between education entries */
+    padding-bottom: 30px; /* Space inside each entry */
+    border-bottom: 1px solid #e5e7eb; /* Light gray separator line */
+    transition: padding-left 0.3s ease; /* Smooth hover effect */
+}
+
+.education-item:hover {
+    padding-left: 10px; /* Slight indent on hover */
+}
+
+.education-item:last-child {
+    border-bottom: none; /* Removes border from last item */
+    margin-bottom: 0; /* Removes margin from last item */
+    padding-bottom: 0; /* Removes padding from last item */
+}
+
+.education-item h3 {
+    color: #2563eb; /* Professional blue color for degree/course name */
+    font-size: 1.5em; /* Medium heading size */
+    margin-bottom: 10px; /* Space below heading */
+    font-weight: 600;
+}
+
+.education-item p {
+    color: #1e293b; /* Dark text for high contrast on gradient background */
+    margin-bottom: 6px; /* Small space between lines */
+}
+
+.education-item strong {
+    color: #0f172a; /* Very dark text for strong emphasis */
+}
+
+/* ============================================
+   CONTACT SECTION - Styling for contact information
+   ============================================ */
+.contact-info {
+    display: flex; /* Flexbox for layout */
+    flex-direction: column; /* Stacks items vertically */
+    gap: 18px; /* Space between contact items */
+    margin-top: 25px; /* Space above contact info */
+}
+
+.contact-item {
+    display: flex; /* Flexbox for icon and text alignment */
+    align-items: center; /* Vertically centers icon and text */
+    font-size: 1.15em; /* Readable text size */
+    padding: 12px 0; /* Vertical padding */
+    transition: padding-left 0.3s ease; /* Smooth hover effect */
+}
+
+.contact-item:hover {
+    padding-left: 8px; /* Slight indent on hover */
+}
+
+.contact-item strong {
+    color: #2563eb; /* Professional blue color for labels */
+    margin-right: 12px; /* Space after label */
+    min-width: 110px; /* Consistent width for labels */
+    font-weight: 600;
+}
+
+/* ============================================
+   LINK STYLING - Hover effects for links
+   ============================================ */
+a {
+    color: #2563eb; /* Professional blue for links */
+    text-decoration: none; /* Removes underline */
+    transition: color 0.3s ease, text-decoration 0.3s ease; /* Smooth hover effect */
+}
+
+a:hover {
+    color: #1e40af; /* Darker blue on hover */
+    text-decoration: underline; /* Underline on hover */
+}
+
+.contact-item a {
+    color: #1e293b; /* Dark color for contact links on gradient background */
+}
+
+.contact-item a:hover {
+    color: #2563eb; /* Blue on hover */
+    text-decoration: underline; /* Underline on hover */
+}
+
+.contact-item span {
+    color: #1e293b; /* Dark color for non-link contact text */
+}
+
+/* ============================================
+   FOOTER STYLING - Bottom section
+   ============================================ */
+footer {
+    background: rgba(31, 41, 55, 0.8); /* Semi-transparent dark background to blend with gradient */
+    color: white; /* White text */
+    text-align: center; /* Centers text */
+    padding: 30px; /* Space inside footer */
+    margin-top: 50px; /* Space above footer */
+    backdrop-filter: blur(10px); /* Blur effect for modern look */
+}
+
+footer p {
+    color: #d1d5db; /* Light gray text in footer */
+    margin: 0; /* Removes default margin */
+    font-size: 1em;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - Adjusts for smaller screens
+   ============================================ */
+@media (max-width: 768px) {
+    /* When screen width is less than 768px */
+    header {
+        padding: 50px 20px; /* Less padding on mobile */
+    }
+
+    header h1 {
+        font-size: 2.2em; /* Smaller heading on mobile */
+    }
+
+    header p {
+        font-size: 1.2em; /* Smaller role text on mobile */
+    }
+
+    .container {
+        padding: 30px 15px; /* Less padding on mobile */
+    }
+
+    section {
+        padding: 30px 20px; /* Less padding on mobile */
+        margin-bottom: 25px; /* Less margin on mobile */
+    }
+
+    h2 {
+        font-size: 1.8em; /* Smaller section headings on mobile */
+        margin-bottom: 20px; /* Less margin on mobile */
+    }
+
+    p {
+        font-size: 1em; /* Slightly smaller text on mobile */
+    }
+
+    /* Profile section responsive adjustments */
+    .profile-header {
+        flex-direction: column; /* Stacks image and text vertically */
+        text-align: center; /* Centers content on mobile */
+        gap: 25px; /* Less space on mobile */
+    }
+
+    .profile-name {
+        font-size: 2em; /* Smaller name on mobile */
+    }
+
+    .profile-role {
+        font-size: 1.2em; /* Smaller role on mobile */
+    }
+
+    .profile-image {
+        width: 140px; /* Smaller image on mobile */
+        height: 140px; /* Smaller image on mobile */
+    }
+
+    .about-content p {
+        text-align: left; /* Left align on mobile for better readability */
+    }
+
+    .skills-container {
+        gap: 10px; /* Less gap on mobile */
+    }
+
+    .skill-item {
+        padding: 10px 20px; /* Less padding on mobile */
+        font-size: 0.9em; /* Slightly smaller on mobile */
+    }
+
+    .contact-item {
+        flex-direction: column; /* Stacks label and value on mobile */
+        align-items: flex-start; /* Left aligns on mobile */
+        gap: 5px; /* Small gap between label and value */
+    }
+
+    .contact-item strong {
+        min-width: auto; /* Removes fixed width on mobile */
+    }
+}
+
+/* ============================================
+   EXTRA SMALL SCREENS - Additional mobile adjustments
+   ============================================ */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8em; /* Even smaller on very small screens */
+    }
+
+    header p {
+        font-size: 1.1em; /* Even smaller on very small screens */
+    }
+
+    section {
+        padding: 25px 15px; /* Less padding on very small screens */
+    }
+
+    h2 {
+        font-size: 1.6em; /* Smaller headings on very small screens */
+    }
+
+    .profile-name {
+        font-size: 1.8em; /* Smaller name on very small screens */
+    }
+
+    .profile-image {
+        width: 120px; /* Smaller image on very small screens */
+        height: 120px; /* Smaller image on very small screens */
+    }
+}
